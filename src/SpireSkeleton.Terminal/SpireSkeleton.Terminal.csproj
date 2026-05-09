@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>SpireSkeleton.Terminal</RootNamespace>
+    <AssemblyName>SpireSkeleton.Terminal</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SpireSkeleton.Core\SpireSkeleton.Core.csproj" />
+  </ItemGroup>
+</Project>
