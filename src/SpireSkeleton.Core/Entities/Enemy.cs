@@ -8,7 +8,6 @@ public class Enemy : ICombatant
 {
     public string Id { get; init; } = string.Empty;
     public string Name { get; init; } = string.Empty;
-    public string AsciiArt { get; init; } = string.Empty;
     public int CurrentHp { get; set; }
     public int MaxHp { get; set; }
     public int Block { get; set; }

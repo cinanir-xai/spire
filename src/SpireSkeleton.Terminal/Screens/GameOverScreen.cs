@@ -22,22 +22,23 @@ public class GameOverScreen : IScreen
     public void Render()
     {
         var color = _victory ? AnsiColors.BrightGreen : AnsiColors.BrightRed;
-        var title = _victory ? "VICTORY" : "GAME OVER";
+        var art = _victory ? AsciiArt.VictoryArt : AsciiArt.GameOverArt;
+        var subtitle = _victory ? "You climbed the Spire." : "Your soul has been claimed by the Spire.";
         var lines = new List<string>
         {
             "",
             "",
-            $"{color}{AsciiArt.GameOverArt}{AnsiColors.Reset}",
+            $"{color}{art}{AnsiColors.Reset}",
             "",
-            ConsoleRenderer.Center($"{color}{(_victory ? "You climbed the Spire." : "Your soul has been claimed by the Spire.")}{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth),
+            $"  {color}{subtitle}{AnsiColors.Reset}",
             "",
-            ConsoleRenderer.Center($"{AnsiColors.BrightWhite}Floor reached: {_run.Floor}{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth),
-            ConsoleRenderer.Center($"{AnsiColors.BrightWhite}Gold collected: ${_run.Player.Gold}{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth),
-            ConsoleRenderer.Center($"{AnsiColors.BrightWhite}Cards in deck: {_run.Player.MasterDeck.Count}{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth),
-            ConsoleRenderer.Center($"{AnsiColors.BrightWhite}Relics: {_run.Player.Relics.Count}{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth),
+            $"  {AnsiColors.BrightWhite}Floor reached:{AnsiColors.Reset}  {_run.Floor}",
+            $"  {AnsiColors.BrightWhite}Gold collected:{AnsiColors.Reset} ${_run.Player.Gold}",
+            $"  {AnsiColors.BrightWhite}Cards in deck:{AnsiColors.Reset}  {_run.Player.MasterDeck.Count}",
+            $"  {AnsiColors.BrightWhite}Relics:{AnsiColors.Reset}         {_run.Player.Relics.Count}",
             "",
             "",
-            ConsoleRenderer.Center($"{AnsiColors.Gray}Press ENTER to return to main menu{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth)
+            $"  {AnsiColors.Gray}Press [Enter] to return to main menu{AnsiColors.Reset}"
         };
         _renderer.DrawFrame(lines);
     }

@@ -1,23 +1,10 @@
 using SpireSkeleton.Core.Combat;
 using SpireSkeleton.Core.Random;
-using SpireSkeleton.Core.StatusEffects;
 
 namespace SpireSkeleton.Core.Entities.Definitions;
 
 public static class HexaghostEnemy
 {
-    public const string Art = @"
-        .  .
-       /||\/||\
-      / || || \
-     /  ||*||  \
-    |   \||/   |
-    |   /||\   |
-     \  ||*||  /
-      \ || || /
-       \||/\||/
-        '  '";
-
     public static Enemy Create(SeededRandom rng)
     {
         var hp = 250;
@@ -25,7 +12,6 @@ public static class HexaghostEnemy
         {
             Id = "hexaghost",
             Name = "Hexaghost",
-            AsciiArt = Art,
             MaxHp = hp,
             CurrentHp = hp,
             IsBoss = true,

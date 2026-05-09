@@ -4,24 +4,22 @@ namespace SpireSkeleton.Terminal.Widgets;
 
 public static class HealthBar
 {
-    public static string Render(int current, int max, int width = 20, int block = 0)
+    public static string Render(int current, int max, int width = 20)
     {
         var ratio = max > 0 ? (double)current / max : 0;
         var filled = (int)Math.Round(ratio * width);
         var empty = width - filled;
         var color = ColorFor(ratio);
-        var fill = new string('█', filled);
-        var bg = new string('░', empty);
-        var blockText = block > 0 ? $" {AnsiColors.BrightCyan}+{block}{AnsiColors.Reset}" : "";
-        return $"{color}{fill}{AnsiColors.Gray}{bg}{AnsiColors.Reset} {AnsiColors.BrightWhite}{current}{AnsiColors.Gray}/{max}{AnsiColors.Reset}{blockText}";
+        var fill = new string('#', filled);
+        var bg = new string('-', empty);
+        return $"{color}[{fill}{AnsiColors.Gray}{bg}{color}]{AnsiColors.Reset} {AnsiColors.BrightWhite}{current}{AnsiColors.Gray}/{max}{AnsiColors.Reset}";
     }
 
-    public static string RenderCompact(int current, int max, int block = 0)
+    public static string RenderCompact(int current, int max)
     {
         var ratio = max > 0 ? (double)current / max : 0;
         var color = ColorFor(ratio);
-        var blockText = block > 0 ? $" {AnsiColors.BrightCyan}[{block}]{AnsiColors.Reset}" : "";
-        return $"{color}HP {current}/{max}{AnsiColors.Reset}{blockText}";
+        return $"{color}HP {current}/{max}{AnsiColors.Reset}";
     }
 
     private static string ColorFor(double ratio)

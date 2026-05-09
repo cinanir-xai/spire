@@ -19,27 +19,28 @@ public class MainMenuScreen : IScreen
 
     public void Render()
     {
-        var lines = new List<string>();
-        lines.Add("");
-        lines.Add(AnsiColors.BrightRed + AsciiArt.Title + AnsiColors.Reset);
-        lines.Add(AnsiColors.BrightYellow + AsciiArt.Subtitle + AnsiColors.Reset);
-        lines.Add("");
-        lines.Add(ConsoleRenderer.Center(AnsiColors.Gray + AsciiArt.FireDivider + AnsiColors.Reset, ConsoleRenderer.ScreenWidth));
-        lines.Add("");
-        lines.Add("");
+        var lines = new List<string>
+        {
+            "",
+            AnsiColors.BrightRed + AsciiArt.Title + AnsiColors.Reset,
+            AnsiColors.BrightYellow + AsciiArt.Subtitle + AnsiColors.Reset,
+            "",
+            ConsoleRenderer.Center($"{AnsiColors.Gray}{AsciiArt.ThickDivider}{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth),
+            "",
+            ""
+        };
 
         for (var i = 0; i < _options.Length; i++)
         {
             var prefix = i == _selected
-                ? $"{AnsiColors.BrightYellow}► {AnsiColors.BrightWhite}"
+                ? $"{AnsiColors.BrightYellow}> {AnsiColors.BrightWhite}"
                 : $"  {AnsiColors.Gray}";
-            var entry = $"{prefix}{_options[i]}{AnsiColors.Reset}";
-            lines.Add(ConsoleRenderer.Center(entry, ConsoleRenderer.ScreenWidth));
+            lines.Add(ConsoleRenderer.Center($"{prefix}{_options[i]}{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth));
         }
 
         lines.Add("");
         lines.Add("");
-        lines.Add(ConsoleRenderer.Center($"{AnsiColors.Gray}↑/↓ navigate  ENTER select  ESC quit{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth));
+        lines.Add(ConsoleRenderer.Center($"{AnsiColors.Gray}[Up]/[Down] navigate  [Enter] select  [Esc] quit{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth));
 
         _renderer.DrawFrame(lines);
     }

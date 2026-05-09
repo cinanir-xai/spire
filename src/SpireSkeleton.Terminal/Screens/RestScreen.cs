@@ -1,5 +1,6 @@
 using SpireSkeleton.Core.Game;
 using SpireSkeleton.Terminal.Rendering;
+using SpireSkeleton.Terminal.Widgets;
 
 namespace SpireSkeleton.Terminal.Screens;
 
@@ -11,7 +12,12 @@ public class RestScreen : IScreen
     public bool ShouldExit { get; private set; }
     public IScreen? NextScreen { get; private set; }
 
-    private static readonly string[] Options = { "Rest (heal 30% of max HP)", "Smith (upgrade a card) - not implemented", "Leave" };
+    private static readonly string[] Options =
+    {
+        "Rest (heal 30% of max HP)",
+        "Smith (upgrade a card) [not implemented]",
+        "Leave"
+    };
 
     public RestScreen(ConsoleRenderer renderer, RunContext run)
     {
@@ -25,33 +31,26 @@ public class RestScreen : IScreen
         var lines = new List<string>
         {
             "",
-            ConsoleRenderer.Center($"{AnsiColors.BrightCyan}═══ REST SITE ═══{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth),
+            $"  {AnsiColors.BrightCyan}=== REST SITE ==={AnsiColors.Reset}",
+            $"  {AnsiColors.Gray}{AsciiArt.ThinDivider}{AnsiColors.Reset}",
             "",
-            ConsoleRenderer.Center($"{AnsiColors.Gray}A warm fire crackles. Take a moment to recover.{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth),
+            $"  {AnsiColors.Gray}A warm fire crackles. Take a moment to recover.{AnsiColors.Reset}",
             "",
-            ConsoleRenderer.Center(@"
-            (  )   (   )  )
-             ) (   )  (  (
-             ( )  (    ) )
-             _____________
-            <_____________> ___
-            |             |/ _ \
-            |               | | |
-            |               |_| |
-         ___|             |\___/
-        /    \___________/    \
-        \_____________________/", ConsoleRenderer.ScreenWidth),
+            $"  {AnsiColors.BrightWhite}{_run.Player.Class}{AnsiColors.Reset}   {HealthBar.RenderCompact(_run.Player.CurrentHp, _run.Player.MaxHp)}",
             "",
-            ""
         };
+
         for (var i = 0; i < Options.Length; i++)
         {
-            var color = i == _selected ? AnsiColors.BrightYellow : AnsiColors.Gray;
-            var prefix = i == _selected ? "►" : " ";
-            lines.Add(ConsoleRenderer.Center($"{color}{prefix} {Options[i]}{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth));
+            var prefix = i == _selected
+                ? $"{AnsiColors.BrightYellow}> "
+                : "  ";
+            var color = i == _selected ? AnsiColors.BrightWhite : AnsiColors.Gray;
+            lines.Add($"  {prefix}{color}{Options[i]}{AnsiColors.Reset}");
         }
+
         lines.Add("");
-        lines.Add(ConsoleRenderer.Center($"{AnsiColors.Gray}↑/↓ navigate · ENTER select{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth));
+        lines.Add($"  {AnsiColors.Gray}[Up]/[Down] navigate  [Enter] select{AnsiColors.Reset}");
         _renderer.DrawFrame(lines);
     }
 

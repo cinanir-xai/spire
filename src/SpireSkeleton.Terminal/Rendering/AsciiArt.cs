@@ -10,65 +10,10 @@ public static class AsciiArt
    ███████║██║     ██║██║  ██║███████╗    ███████║██║  ██╗███████╗███████╗███████╗   ██║   ╚██████╔╝██║ ╚████║
    ╚══════╝╚═╝     ╚═╝╚═╝  ╚═╝╚══════╝    ╚══════╝╚═╝  ╚═╝╚══════╝╚══════╝╚══════╝   ╚═╝    ╚═════╝ ╚═╝  ╚═══╝";
 
-    public const string Subtitle = "          ─── A Terminal Card-Crawler in the Spire ───";
+    public const string Subtitle = "          --- A Terminal Card-Crawler in the Spire ---";
 
-    public const string IroncladPortrait = @"
-        ▄████▄
-      ▄██████████▄
-    ▄██▀░░░░░░░░▀██▄
-   ██░░  ▄██▄  ░░██
-   █░░ ▄█▀  ▀█▄ ░░█
-   █░░ █▌ ●● ▐█ ░░█
-   █░░ ▀█▄  ▄█▀ ░░█
-   ██░░  ▀▀▀▀  ░░██
-    ▀██▄░░░░░░░░▄██▀
-      ▀██████████▀";
-
-    public const string Skull = @"
-       _____
-     .'     '.
-    /  o   o  \
-   |    ___    |
-    \  '---'  /
-     '._____.'";
-
-    public const string Sword = @"
-        /\
-        ||
-        ||
-        ||
-       /  \
-      / /\ \
-     /_/  \_\";
-
-    public const string Shield = @"
-       _____
-      |     |
-      |  +  |
-      |     |
-       \   /
-        \ /
-         V";
-
-    public const string Mana = @"
-        ◆";
-
-    public const string FireDivider = "▓▒░░▒▓░░▓▒░░▒▓░░▓▒░░▒▓░░▓▒░░▒▓░░▓▒░░▒▓░░▓▒░░▒▓░░▓▒░░▒▓";
-
-    public const string CombatBanner = @"
-   ╔═══════════════════════════════════════╗
-   ║          ⚔  COMBAT BEGINS  ⚔          ║
-   ╚═══════════════════════════════════════╝";
-
-    public const string VictoryBanner = @"
-   ╔═══════════════════════════════════════╗
-   ║          ★  VICTORY  ★                ║
-   ╚═══════════════════════════════════════╝";
-
-    public const string DefeatBanner = @"
-   ╔═══════════════════════════════════════╗
-   ║          ✗  DEFEATED  ✗               ║
-   ╚═══════════════════════════════════════╝";
+    public const string ThinDivider = "----------------------------------------------------------------------------------------------------";
+    public const string ThickDivider = "====================================================================================================";
 
     public const string GameOverArt = @"
        ____    _    __  __ _____    _____     _______ ____
@@ -77,13 +22,20 @@ public static class AsciiArt
      | |_| |/ ___ \| |  | | |___  | |_| |\ V / | |___|  _ <
       \____/_/   \_\_|  |_|_____|  \___/  \_/  |_____|_| \_\";
 
-    public const string MapMarkerCombat = "⚔";
-    public const string MapMarkerElite = "♛";
-    public const string MapMarkerBoss = "✪";
-    public const string MapMarkerRest = "♨";
-    public const string MapMarkerShop = "$";
-    public const string MapMarkerTreasure = "◆";
-    public const string MapMarkerEvent = "?";
-    public const string MapMarkerUnknown = "·";
-    public const string MapMarkerCurrent = "@";
+    public const string VictoryArt = @"
+     __     ___ ____ _____ ___  ____  __   __
+     \ \   / /_ _/ ___|_   _/ _ \|  _ \\ \ / /
+      \ \ / / | | |     | || | | | |_) |\ V /
+       \ V /  | | |___  | || |_| |  _ <  | |
+        \_/  |___\____| |_| \___/|_| \_\ |_|";
+
+    public const char MapMarkerCombat = 'M';
+    public const char MapMarkerElite = 'E';
+    public const char MapMarkerBoss = 'B';
+    public const char MapMarkerRest = 'R';
+    public const char MapMarkerShop = '$';
+    public const char MapMarkerTreasure = 'T';
+    public const char MapMarkerEvent = '?';
+    public const char MapMarkerUnknown = '.';
+    public const char MapMarkerCurrent = '@';
 }

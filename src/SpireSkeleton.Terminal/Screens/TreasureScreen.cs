@@ -1,4 +1,5 @@
 using SpireSkeleton.Core.Game;
+using SpireSkeleton.Core.Random;
 using SpireSkeleton.Core.Relics;
 using SpireSkeleton.Terminal.Rendering;
 
@@ -24,44 +25,26 @@ public class TreasureScreen : IScreen
 
     public void Render()
     {
-        var chest = _opened ? @"
-       __________
-      /\         \
-     /  \  ◆◆◆ \
-    /    \________\
-    \    /        /
-     \  /  ____  /
-      \/__/   /_/" : @"
-       __________
-      /          \
-     /            \
-    /______________\
-    |  ▓▓▓▓▓▓▓▓  |
-    |  ▓ TREASURE ▓ |
-    |  ▓▓▓▓▓▓▓▓  |
-    |____________|";
-
         var lines = new List<string>
         {
             "",
-            ConsoleRenderer.Center($"{AnsiColors.BrightYellow}═══ TREASURE ROOM ═══{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth),
+            $"  {AnsiColors.BrightYellow}=== TREASURE ROOM ==={AnsiColors.Reset}",
+            $"  {AnsiColors.Gray}{AsciiArt.ThinDivider}{AnsiColors.Reset}",
+            "",
+            $"  {AnsiColors.Gray}A bound chest sits before you.{AnsiColors.Reset}",
             ""
         };
-        foreach (var line in chest.Split('\n'))
-        {
-            lines.Add(ConsoleRenderer.Center($"{AnsiColors.BrightYellow}{line}{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth));
-        }
-        lines.Add("");
+
         if (_opened)
         {
-            lines.Add(ConsoleRenderer.Center($"{AnsiColors.BrightGreen}You found: {AnsiColors.BrightYellow}{_relic.Name}{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth));
-            lines.Add(ConsoleRenderer.Center($"{AnsiColors.Gray}{_relic.Description}{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth));
+            lines.Add($"  {AnsiColors.BrightGreen}You found a relic:{AnsiColors.Reset} {AnsiColors.BrightYellow}{_relic.Name}{AnsiColors.Reset}");
+            lines.Add($"  {AnsiColors.Gray}{_relic.Description}{AnsiColors.Reset}");
             lines.Add("");
-            lines.Add(ConsoleRenderer.Center($"{AnsiColors.Gray}ENTER to continue{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth));
+            lines.Add($"  {AnsiColors.Gray}[Enter] continue{AnsiColors.Reset}");
         }
         else
         {
-            lines.Add(ConsoleRenderer.Center($"{AnsiColors.Gray}A bound chest sits before you. ENTER to open · S to skip{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth));
+            lines.Add($"  {AnsiColors.Gray}[Enter] open chest  [S] skip{AnsiColors.Reset}");
         }
         _renderer.DrawFrame(lines);
     }

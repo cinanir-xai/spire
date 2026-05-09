@@ -6,13 +6,6 @@ namespace SpireSkeleton.Core.Entities.Definitions;
 
 public static class LouseEnemy
 {
-    public const string Art = @"
-     ___
-    /   \__
-   /  o  o \
-   \      _/
-    \_/\_/  ";
-
     public static Enemy Create(SeededRandom rng)
     {
         var hp = rng.Next(10, 16);
@@ -20,7 +13,6 @@ public static class LouseEnemy
         {
             Id = "louse",
             Name = "Red Louse",
-            AsciiArt = Art,
             MaxHp = hp,
             CurrentHp = hp,
             IntentSelector = SelectIntent

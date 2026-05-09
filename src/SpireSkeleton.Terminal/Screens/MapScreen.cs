@@ -25,8 +25,8 @@ public class MapScreen : IScreen
         var lines = new List<string>
         {
             "",
-            ConsoleRenderer.Center($"{AnsiColors.BrightYellow}═══ THE SPIRE — Act {_run.Act}, Floor {_run.Floor} ═══{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth),
-            "",
+            $"  {AnsiColors.BrightYellow}=== THE SPIRE - Act {_run.Act}, Floor {_run.Floor} ==={AnsiColors.Reset}",
+            $"  {AnsiColors.Gray}{AsciiArt.ThinDivider}{AnsiColors.Reset}",
             $"  {AnsiColors.BrightWhite}{_run.Player.Class}{AnsiColors.Reset}   {HealthBar.RenderCompact(_run.Player.CurrentHp, _run.Player.MaxHp)}   {AnsiColors.BrightYellow}${_run.Player.Gold}{AnsiColors.Reset}",
             $"  Relics: {RelicsWidget.Render(_run.Player.Relics)}",
             "",
@@ -49,7 +49,7 @@ public class MapScreen : IScreen
             lines.Add($"  {AnsiColors.BrightRed}No further moves available.{AnsiColors.Reset}");
         }
         lines.Add("");
-        lines.Add(ConsoleRenderer.Center($"{AnsiColors.Gray}Press 1-9 to choose · ESC for menu{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth));
+        lines.Add($"  {AnsiColors.Gray}[1-9] choose path  [Esc] menu{AnsiColors.Reset}");
         _renderer.DrawFrame(lines);
     }
 

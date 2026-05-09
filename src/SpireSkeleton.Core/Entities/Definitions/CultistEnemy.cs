@@ -6,15 +6,6 @@ namespace SpireSkeleton.Core.Entities.Definitions;
 
 public static class CultistEnemy
 {
-    public const string Art = @"
-      ___
-     /   \
-    | (o) |
-     \___/
-      |||
-     /   \
-    /_____\";
-
     public static Enemy Create(SeededRandom rng)
     {
         var hp = rng.Next(48, 55);
@@ -22,7 +13,6 @@ public static class CultistEnemy
         {
             Id = "cultist",
             Name = "Cultist",
-            AsciiArt = Art,
             MaxHp = hp,
             CurrentHp = hp,
             IntentSelector = SelectIntent

@@ -6,16 +6,6 @@ namespace SpireSkeleton.Core.Entities.Definitions;
 
 public static class GremlinNobEnemy
 {
-    public const string Art = @"
-       ___
-      /   \
-     | x x |
-     |  >  |
-      \___/
-     //   \\
-    //  W  \\
-   //_______\\";
-
     public static Enemy Create(SeededRandom rng)
     {
         var hp = rng.Next(82, 87);
@@ -23,7 +13,6 @@ public static class GremlinNobEnemy
         {
             Id = "gremlin_nob",
             Name = "Gremlin Nob",
-            AsciiArt = Art,
             MaxHp = hp,
             CurrentHp = hp,
             IsElite = true,

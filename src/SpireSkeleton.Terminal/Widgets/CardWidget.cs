@@ -5,44 +5,26 @@ namespace SpireSkeleton.Terminal.Widgets;
 
 public static class CardWidget
 {
-    public const int CardWidth = 22;
-    public const int CardHeight = 9;
-
-    public static List<string> Render(Card card, bool playable = true, int? hotkey = null)
+    public static string RenderRow(Card card, int? hotkey = null, bool playable = true, int nameWidth = 18)
     {
         var color = TypeColor(card.Type);
         var dim = playable ? "" : AnsiColors.Dim;
-
-        var top = $"{dim}{color}{BoxDrawing.SoftTopLeft}{new string(BoxDrawing.SoftHorizontal, CardWidth - 2)}{BoxDrawing.SoftTopRight}{AnsiColors.Reset}";
-        var bottom = $"{dim}{color}{BoxDrawing.SoftBottomLeft}{new string(BoxDrawing.SoftHorizontal, CardWidth - 2)}{BoxDrawing.SoftBottomRight}{AnsiColors.Reset}";
-
-        var lines = new List<string> { top };
-        var keyLabel = hotkey.HasValue ? $"{AnsiColors.BrightYellow}[{hotkey}]{AnsiColors.Reset} " : "";
-        var costLabel = $"{AnsiColors.BrightYellow}{card.Cost}◆{AnsiColors.Reset}";
-        var headerInner = $" {keyLabel}{costLabel} {dim}{color}{Truncate(card.Name, CardWidth - 8 - (hotkey.HasValue ? 4 : 0))}{AnsiColors.Reset}";
-        lines.Add(MidLine(headerInner, color, dim));
-
-        var typeLabel = $"  {dim}{AnsiColors.Gray}[{card.Type}]{(card.Upgraded ? "+" : "")}{AnsiColors.Reset}";
-        lines.Add(MidLine(typeLabel, color, dim));
-
-        lines.Add(MidLine($"  {dim}{color}{new string('─', CardWidth - 6)}{AnsiColors.Reset}", color, dim));
-
-        var desc = WrapDescription(card.Description, CardWidth - 4);
-        for (var i = 0; i < CardHeight - 5; i++)
-        {
-            var line = i < desc.Count ? $"  {dim}{AnsiColors.BrightWhite}{desc[i]}{AnsiColors.Reset}" : "";
-            lines.Add(MidLine(line, color, dim));
-        }
-
-        lines.Add(bottom);
-        return lines;
+        var key = hotkey.HasValue
+            ? $"{AnsiColors.BrightYellow}[{hotkey}]{AnsiColors.Reset} "
+            : "    ";
+        var name = card.Name + (card.Upgraded ? "+" : "");
+        if (name.Length > nameWidth) name = name[..(nameWidth - 1)] + ".";
+        else name = name.PadRight(nameWidth);
+        var typeLabel = card.Type.ToString().ToUpper().PadRight(6);
+        var costLabel = $"({card.Cost})";
+        return $"  {key}{dim}{color}{name}{AnsiColors.Reset} {dim}{AnsiColors.BrightYellow}{costLabel}{AnsiColors.Reset} {dim}{AnsiColors.Gray}{typeLabel}{AnsiColors.Reset} {dim}{AnsiColors.White}{card.Description}{AnsiColors.Reset}";
     }
 
-    private static string MidLine(string content, string color, string dim)
+    public static string RenderShort(Card card)
     {
-        var visible = BoxDrawing.StripAnsi(content);
-        var pad = Math.Max(0, CardWidth - 2 - visible.Length);
-        return $"{dim}{color}{BoxDrawing.SoftVertical}{AnsiColors.Reset}{content}{new string(' ', pad)}{dim}{color}{BoxDrawing.SoftVertical}{AnsiColors.Reset}";
+        var color = TypeColor(card.Type);
+        var name = card.Name + (card.Upgraded ? "+" : "");
+        return $"{color}{name}{AnsiColors.Reset} {AnsiColors.BrightYellow}({card.Cost}){AnsiColors.Reset}";
     }
 
     public static string TypeColor(CardType type) => type switch
@@ -54,28 +36,4 @@ public static class CardWidget
         CardType.Curse => AnsiColors.Magenta,
         _ => AnsiColors.White
     };
-
-    private static string Truncate(string text, int max) =>
-        text.Length <= max ? text : text[..(max - 1)] + "…";
-
-    public static List<string> WrapDescription(string text, int width)
-    {
-        var lines = new List<string>();
-        var words = text.Split(' ');
-        var current = "";
-        foreach (var word in words)
-        {
-            if ((current + " " + word).Trim().Length > width)
-            {
-                if (current.Length > 0) lines.Add(current);
-                current = word;
-            }
-            else
-            {
-                current = (current + " " + word).Trim();
-            }
-        }
-        if (current.Length > 0) lines.Add(current);
-        return lines;
-    }
 }

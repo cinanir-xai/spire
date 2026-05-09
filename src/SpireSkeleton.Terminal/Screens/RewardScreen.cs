@@ -1,5 +1,6 @@
 using SpireSkeleton.Core.Cards;
 using SpireSkeleton.Core.Game;
+using SpireSkeleton.Core.Random;
 using SpireSkeleton.Core.Rewards;
 using SpireSkeleton.Terminal.Rendering;
 using SpireSkeleton.Terminal.Widgets;
@@ -29,18 +30,22 @@ public class RewardScreen : IScreen
         var lines = new List<string>
         {
             "",
-            ConsoleRenderer.Center($"{AnsiColors.BrightGreen}{AsciiArt.VictoryBanner}{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth),
+            $"  {AnsiColors.BrightGreen}{AsciiArt.VictoryArt}{AnsiColors.Reset}",
+            "",
+            $"  {AnsiColors.BrightGreen}=== VICTORY ==={AnsiColors.Reset}",
             ""
         };
 
         if (_cardChoices != null)
         {
-            lines.Add(ConsoleRenderer.Center($"{AnsiColors.BrightWhite}Choose a card to add to your deck:{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth));
+            lines.Add($"  {AnsiColors.BrightWhite}Choose a card to add to your deck:{AnsiColors.Reset}");
             lines.Add("");
-            var rows = _cardChoices.Select((c, i) => CardWidget.Render(c, true, i + 1)).ToList();
-            lines.AddRange(StackRow(rows));
+            for (var i = 0; i < _cardChoices.Count; i++)
+            {
+                lines.Add(CardWidget.RenderRow(_cardChoices[i], i + 1));
+            }
             lines.Add("");
-            lines.Add(ConsoleRenderer.Center($"{AnsiColors.Gray}Press 1-3 to take · S to skip{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth));
+            lines.Add($"  {AnsiColors.Gray}[1-3] take card  [S] skip{AnsiColors.Reset}");
         }
         else
         {
@@ -50,40 +55,17 @@ public class RewardScreen : IScreen
             {
                 var reward = _bundle.Rewards[i];
                 var taken = _bundle.Claimed[i];
-                var prefix = taken ? $"{AnsiColors.Gray}[x]" : $"{AnsiColors.BrightYellow}[{i + 1}]";
-                var icon = reward.Type switch
-                {
-                    RewardType.Gold => $"{AnsiColors.BrightYellow}${AnsiColors.Reset}",
-                    RewardType.Card => $"{AnsiColors.BrightCyan}♠{AnsiColors.Reset}",
-                    RewardType.Relic => $"{AnsiColors.BrightYellow}◈{AnsiColors.Reset}",
-                    RewardType.Potion => $"{AnsiColors.BrightGreen}⚗{AnsiColors.Reset}",
-                    _ => "·"
-                };
-                lines.Add($"  {prefix}{AnsiColors.Reset} {icon} {reward.Description}");
+                var prefix = taken
+                    ? $"{AnsiColors.Gray}[x]"
+                    : $"{AnsiColors.BrightYellow}[{i + 1}]";
+                var typeLabel = reward.Type.ToString().ToUpper().PadRight(8);
+                lines.Add($"  {prefix}{AnsiColors.Reset} {AnsiColors.Gray}{typeLabel}{AnsiColors.Reset} {reward.Description}");
             }
             lines.Add("");
-            lines.Add(ConsoleRenderer.Center($"{AnsiColors.Gray}Press 1-9 to claim · ENTER to continue{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth));
+            lines.Add($"  {AnsiColors.Gray}[1-9] claim  [Enter] continue{AnsiColors.Reset}");
         }
 
         _renderer.DrawFrame(lines);
-    }
-
-    private static List<string> StackRow(List<List<string>> cards)
-    {
-        if (cards.Count == 0) return new List<string>();
-        var height = cards.Max(c => c.Count);
-        var result = new List<string>();
-        for (var i = 0; i < height; i++)
-        {
-            var row = "  ";
-            foreach (var card in cards)
-            {
-                var line = i < card.Count ? card[i] : new string(' ', CardWidget.CardWidth);
-                row += line + "  ";
-            }
-            result.Add(row);
-        }
-        return result;
     }
 
     public void HandleInput(ConsoleKeyInfo key)

@@ -5,14 +5,6 @@ namespace SpireSkeleton.Core.Entities.Definitions;
 
 public static class JawWormEnemy
 {
-    public const string Art = @"
-   _.--""""""--._
-  /  o     o  \
- |  /\  /\   |
- |  \/  \/   |
-  \  ^^^^   /
-   '------'";
-
     public static Enemy Create(SeededRandom rng)
     {
         var hp = rng.Next(40, 45);
@@ -20,7 +12,6 @@ public static class JawWormEnemy
         {
             Id = "jaw_worm",
             Name = "Jaw Worm",
-            AsciiArt = Art,
             MaxHp = hp,
             CurrentHp = hp,
             IntentSelector = SelectIntent

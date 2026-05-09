@@ -6,13 +6,6 @@ namespace SpireSkeleton.Core.Entities.Definitions;
 
 public static class AcidSlimeSEnemy
 {
-    public const string Art = @"
-    .-""""""-.
-   /        \
-  | o    o  |
-   \   ~~   /
-    '-....-'";
-
     public static Enemy Create(SeededRandom rng)
     {
         var hp = rng.Next(8, 13);
@@ -20,7 +13,6 @@ public static class AcidSlimeSEnemy
         {
             Id = "acid_slime_s",
             Name = "Acid Slime (S)",
-            AsciiArt = Art,
             MaxHp = hp,
             CurrentHp = hp,
             IntentSelector = SelectIntent

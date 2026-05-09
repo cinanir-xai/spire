@@ -22,24 +22,15 @@ public class EventScreen : IScreen
         var lines = new List<string>
         {
             "",
-            ConsoleRenderer.Center($"{AnsiColors.BrightGreen}═══ A STRANGE ENCOUNTER ═══{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth),
+            $"  {AnsiColors.BrightGreen}=== A STRANGE ENCOUNTER ==={AnsiColors.Reset}",
+            $"  {AnsiColors.Gray}{AsciiArt.ThinDivider}{AnsiColors.Reset}",
             "",
-            ConsoleRenderer.Center($"{AnsiColors.Gray}Mist swirls around you. A figure emerges, offering passage…{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth),
-            "",
-            ConsoleRenderer.Center(@"
-              .-.
-             ( ( )
-              | |
-              | |
-              | |
-             /  \
-            /    \
-           /______\", ConsoleRenderer.ScreenWidth),
+            $"  {AnsiColors.Gray}Mist swirls around you. A figure emerges, offering passage...{AnsiColors.Reset}",
             "",
             $"  {AnsiColors.BrightYellow}[1]{AnsiColors.Reset} Accept the offer (gain 25 gold, lose 5 HP)",
             $"  {AnsiColors.BrightYellow}[2]{AnsiColors.Reset} Refuse and continue (no effect)",
             "",
-            ConsoleRenderer.Center($"{AnsiColors.Gray}Press 1 or 2 to choose{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth)
+            $"  {AnsiColors.Gray}[1]/[2] choose{AnsiColors.Reset}"
         };
         _renderer.DrawFrame(lines);
     }

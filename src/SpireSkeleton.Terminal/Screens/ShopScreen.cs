@@ -43,32 +43,33 @@ public class ShopScreen : IScreen
         var lines = new List<string>
         {
             "",
-            ConsoleRenderer.Center($"{AnsiColors.BrightYellow}═══ MERCHANT'S SHOP ═══{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth),
+            $"  {AnsiColors.BrightYellow}=== MERCHANT'S SHOP ==={AnsiColors.Reset}",
+            $"  {AnsiColors.Gray}{AsciiArt.ThinDivider}{AnsiColors.Reset}",
             "",
-            ConsoleRenderer.Center($"{AnsiColors.Gray}A robed figure unfurls a velvet cloth, revealing wares.{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth),
+            $"  {AnsiColors.Gray}A robed figure unfurls a velvet cloth, revealing wares.{AnsiColors.Reset}",
             "",
-            $"  {AnsiColors.BrightWhite}Your gold: {AnsiColors.BrightYellow}${_run.Player.Gold}{AnsiColors.Reset}",
+            $"  Your gold: {AnsiColors.BrightYellow}${_run.Player.Gold}{AnsiColors.Reset}",
             "",
-            $"  {AnsiColors.BrightWhite}— Cards —{AnsiColors.Reset}"
+            $"  {AnsiColors.BrightWhite}Cards{AnsiColors.Reset}"
         };
         for (var i = 0; i < _cardStock.Count; i++)
         {
             var (card, price) = _cardStock[i];
             var afford = _run.Player.Gold >= price;
             var priceColor = afford ? AnsiColors.BrightYellow : AnsiColors.BrightRed;
-            lines.Add($"  {AnsiColors.BrightYellow}[{i + 1}]{AnsiColors.Reset} {CardWidget.TypeColor(card.Type)}{card.Name}{AnsiColors.Reset} — {priceColor}${price}{AnsiColors.Reset} {AnsiColors.Gray}({card.Description}){AnsiColors.Reset}");
+            lines.Add($"   {AnsiColors.BrightYellow}[{i + 1}]{AnsiColors.Reset} {priceColor}${price}{AnsiColors.Reset}  {CardWidget.RenderShort(card)}  {AnsiColors.Gray}{card.Description}{AnsiColors.Reset}");
         }
         lines.Add("");
-        lines.Add($"  {AnsiColors.BrightWhite}— Relics —{AnsiColors.Reset}");
+        lines.Add($"  {AnsiColors.BrightWhite}Relics{AnsiColors.Reset}");
         for (var i = 0; i < _relicStock.Count; i++)
         {
             var (relic, price) = _relicStock[i];
             var afford = _run.Player.Gold >= price;
             var priceColor = afford ? AnsiColors.BrightYellow : AnsiColors.BrightRed;
-            lines.Add($"  {AnsiColors.BrightYellow}[{(char)('A' + i)}]{AnsiColors.Reset} {AnsiColors.BrightYellow}◈ {relic.Name}{AnsiColors.Reset} — {priceColor}${price}{AnsiColors.Reset} {AnsiColors.Gray}({relic.Description}){AnsiColors.Reset}");
+            lines.Add($"   {AnsiColors.BrightYellow}[{(char)('A' + i)}]{AnsiColors.Reset} {priceColor}${price}{AnsiColors.Reset}  {AnsiColors.BrightYellow}{relic.Name}{AnsiColors.Reset}  {AnsiColors.Gray}{relic.Description}{AnsiColors.Reset}");
         }
         lines.Add("");
-        lines.Add(ConsoleRenderer.Center($"{AnsiColors.Gray}1-9 buy card · A-Z buy relic · ENTER leave{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth));
+        lines.Add($"  {AnsiColors.Gray}[1-9] buy card  [A-Z] buy relic  [Enter] leave{AnsiColors.Reset}");
         _renderer.DrawFrame(lines);
     }
 

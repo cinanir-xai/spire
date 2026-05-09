@@ -15,7 +15,6 @@ public class CombatScreen : IScreen
     private readonly CombatEncounter _combat;
     private readonly List<string> _combatLog = new();
     private int _selectedEnemy;
-    private int? _pendingCardIndex;
     public bool ShouldExit { get; private set; }
     public IScreen? NextScreen { get; private set; }
 
@@ -31,27 +30,28 @@ public class CombatScreen : IScreen
 
     private void SubscribeLog()
     {
-        _run.Events.Subscribe<Core.Events.CardPlayedEvent>(e => Log($"You played {e.Card.Name}."));
-        _run.Events.Subscribe<Core.Events.DamageDealtEvent>(e => Log($"{e.Source.Name} → {e.Target.Name} for {e.Amount}."));
-        _run.Events.Subscribe<Core.Events.EnemyKilledEvent>(e => Log($"{e.Enemy.Name} was defeated!"));
+        _run.Events.Subscribe<Core.Events.CardPlayedEvent>(e => Log($"You play {e.Card.Name}."));
+        _run.Events.Subscribe<Core.Events.DamageDealtEvent>(e => Log($"{e.Source.Name} -> {e.Target.Name} for {e.Amount}."));
+        _run.Events.Subscribe<Core.Events.EnemyKilledEvent>(e => Log($"{e.Enemy.Name} defeated."));
         _run.Events.Subscribe<Core.Events.TurnStartedEvent>(e =>
         {
-            if (e.IsPlayerTurn) Log($"— Turn {e.TurnNumber} —");
+            if (e.IsPlayerTurn) Log($"-- Turn {e.TurnNumber} --");
         });
     }
 
     private void Log(string entry)
     {
         _combatLog.Add(entry);
-        if (_combatLog.Count > 8) _combatLog.RemoveAt(0);
+        if (_combatLog.Count > 10) _combatLog.RemoveAt(0);
     }
 
     public void Render()
     {
         var lines = new List<string>();
-        var banner = _combat.IsBossFight ? AsciiArt.CombatBanner : "";
+        var label = _combat.IsBossFight ? " [BOSS]" : _combat.IsEliteFight ? " [ELITE]" : "";
         lines.Add("");
-        lines.Add(ConsoleRenderer.Center($"{AnsiColors.BrightRed}═══ COMBAT — Floor {_run.Floor}{(_combat.IsBossFight ? " [BOSS]" : _combat.IsEliteFight ? " [ELITE]" : "")} ═══{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth));
+        lines.Add($"  {AnsiColors.BrightRed}=== COMBAT - Floor {_run.Floor}{label} ==={AnsiColors.Reset}");
+        lines.Add($"  {AnsiColors.Gray}{AsciiArt.ThinDivider}{AnsiColors.Reset}");
         lines.Add("");
 
         var playerBlock = PlayerWidget.Render(_run.Player);
@@ -59,75 +59,44 @@ public class CombatScreen : IScreen
         var enemies = _combat.Context.Enemies;
         for (var i = 0; i < enemies.Count; i++)
         {
-            var enemy = enemies[i];
-            var rendered = EnemyWidget.Render(enemy, i + 1, _selectedEnemy == i && enemy.IsAlive);
+            var rendered = EnemyWidget.Render(enemies[i], i + 1, _selectedEnemy == i && enemies[i].IsAlive);
             enemiesBlock.AddRange(rendered);
             enemiesBlock.Add("");
         }
 
-        var combined = ConsoleRenderer.SideBySide(playerBlock, enemiesBlock, gap: 18);
-        lines.AddRange(combined);
+        var combined = ConsoleRenderer.SideBySide(playerBlock, enemiesBlock, gap: 8);
+        lines.AddRange(combined.Select(l => "  " + l));
 
         lines.Add("");
-        lines.Add($"  {AnsiColors.Gray}{AsciiArt.FireDivider}{AnsiColors.Reset}");
-        lines.Add("");
-
+        lines.Add($"  {AnsiColors.Gray}{AsciiArt.ThinDivider}{AnsiColors.Reset}");
+        lines.Add($"  {AnsiColors.BrightWhite}HAND{AnsiColors.Reset}");
         var hand = _run.Player.Hand;
         if (hand.Count == 0)
         {
-            lines.Add($"  {AnsiColors.Gray}(Your hand is empty.){AnsiColors.Reset}");
+            lines.Add($"  {AnsiColors.Gray}(empty){AnsiColors.Reset}");
         }
         else
         {
-            var rows = new List<List<string>>();
             for (var i = 0; i < hand.Count; i++)
             {
-                rows.Add(CardWidget.Render(hand[i], hand[i].IsPlayable(_run.Player.Energy), i + 1));
+                lines.Add(CardWidget.RenderRow(hand[i], i + 1, hand[i].IsPlayable(_run.Player.Energy)));
             }
-            var stacked = StackRow(rows);
-            lines.AddRange(stacked);
         }
 
         lines.Add("");
-        lines.Add($"  {AnsiColors.Gray}DRAW{AnsiColors.Reset} {AnsiColors.BrightWhite}{_run.Player.DrawPile.Count}{AnsiColors.Reset}   " +
-                  $"{AnsiColors.Gray}DISCARD{AnsiColors.Reset} {AnsiColors.BrightWhite}{_run.Player.DiscardPile.Count}{AnsiColors.Reset}   " +
-                  $"{AnsiColors.Gray}EXHAUST{AnsiColors.Reset} {AnsiColors.BrightWhite}{_run.Player.ExhaustPile.Count}{AnsiColors.Reset}");
+        lines.Add($"  {AnsiColors.Gray}Draw {AnsiColors.Reset}{AnsiColors.BrightWhite}{_run.Player.DrawPile.Count}{AnsiColors.Reset}   " +
+                  $"{AnsiColors.Gray}Discard {AnsiColors.Reset}{AnsiColors.BrightWhite}{_run.Player.DiscardPile.Count}{AnsiColors.Reset}   " +
+                  $"{AnsiColors.Gray}Exhaust {AnsiColors.Reset}{AnsiColors.BrightWhite}{_run.Player.ExhaustPile.Count}{AnsiColors.Reset}");
         lines.Add("");
-        lines.Add($"  {AnsiColors.Gray}── Combat Log ──{AnsiColors.Reset}");
+        lines.Add($"  {AnsiColors.Gray}-- Combat Log --{AnsiColors.Reset}");
         foreach (var entry in _combatLog)
         {
-            lines.Add($"  {AnsiColors.Gray}· {AnsiColors.Reset}{entry}");
+            lines.Add($"  {AnsiColors.Gray}- {AnsiColors.Reset}{entry}");
         }
         lines.Add("");
-
-        if (_pendingCardIndex.HasValue)
-        {
-            lines.Add(ConsoleRenderer.Center($"{AnsiColors.BrightYellow}Pick target with ←/→ then ENTER · X to cancel{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth));
-        }
-        else
-        {
-            lines.Add(ConsoleRenderer.Center($"{AnsiColors.Gray}1-9 play card · ←/→ select enemy · E end turn · ESC menu{AnsiColors.Reset}", ConsoleRenderer.ScreenWidth));
-        }
+        lines.Add($"  {AnsiColors.Gray}[1-9] play card  [<]/[>] switch enemy  [E] end turn  [Esc] menu{AnsiColors.Reset}");
 
         _renderer.DrawFrame(lines);
-    }
-
-    private static List<string> StackRow(List<List<string>> cards)
-    {
-        if (cards.Count == 0) return new List<string>();
-        var height = cards.Max(c => c.Count);
-        var result = new List<string>();
-        for (var i = 0; i < height; i++)
-        {
-            var row = "  ";
-            foreach (var card in cards)
-            {
-                var line = i < card.Count ? card[i] : new string(' ', CardWidget.CardWidth);
-                row += line + "  ";
-            }
-            result.Add(row);
-        }
-        return result;
     }
 
     public void HandleInput(ConsoleKeyInfo key)
@@ -158,14 +127,11 @@ public class CombatScreen : IScreen
             case ConsoleKey.E:
                 _combat.EndPlayerTurn();
                 break;
-            case ConsoleKey.LeftArrow:
+            case ConsoleKey.LeftArrow or ConsoleKey.A:
                 _selectedEnemy = PrevAlive(enemies, _selectedEnemy);
                 break;
-            case ConsoleKey.RightArrow:
+            case ConsoleKey.RightArrow or ConsoleKey.D:
                 _selectedEnemy = NextAlive(enemies, _selectedEnemy);
-                break;
-            case ConsoleKey.X:
-                _pendingCardIndex = null;
                 break;
             case ConsoleKey.Escape:
                 ShouldExit = true;
@@ -189,7 +155,6 @@ public class CombatScreen : IScreen
                         _ => null
                     };
                     _combat.TryPlayCard(card, target);
-                    _pendingCardIndex = null;
                 }
                 break;
         }
